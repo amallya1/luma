@@ -1,0 +1,2 @@
+app_deployment_name: luma-nginx
+customer1_config_map: luma-config-mountpath

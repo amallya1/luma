@@ -1,0 +1,5 @@
+apiVersion: "v2"
+appVersion : "1.0"
+name: "luma"
+version: "0.0.1"
+icon: https://icons.iconseeker.com/png/fullsize/super-mario/luma.png

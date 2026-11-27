@@ -1,0 +1,14 @@
+name: New app onboarding
+description: Describe the application to onboard
+title: "[Application ]: "
+labels:
+  - onboarding
+body:
+  - type: input
+    id: application_name
+    attributes:
+      label: Application name
+      description: Enter the name of the application.
+      placeholder: luma
+    validations:
+      required: true
