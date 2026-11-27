@@ -2,5 +2,8 @@ name: Launch app
 on: issue_comment
 jobs:
   app_name:
-    runs_on: ubuntu-latest
+    runs_on: self-hosted
+    steps:
+      - name: App name
+        run: echo "App Name"
     
