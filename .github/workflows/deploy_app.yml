@@ -13,6 +13,5 @@ jobs:
              const issue = context.payload.issue;
              const comment = context.payload.comment;
              console.log(`Issue body:\n${issue.body || '(empty)'}`);
-             console.log(`Comment body:\n${comment.body}`);
 
 
