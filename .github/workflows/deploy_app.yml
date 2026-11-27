@@ -1,9 +1,19 @@
 name: Launch app
-on: issue_comment
+on: 
+  issue_comment:
+    types: [created]
 jobs:
   app_name:
     runs-on: ubuntu-latest
     steps:
       - name: App name
-        run: echo "App Name"
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            console.log(`Issue number: ${issue.number}`);
+            console.log(`Title: ${issue.title}`);
+            console.log('Body:');
+     
+
     
