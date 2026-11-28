@@ -8,7 +8,7 @@ on:
 
 jobs:
   deploy:
-    runs_on: self-hosted
+    runs-on: self-hosted
     steps:
       - name: Deploy
         run: |
