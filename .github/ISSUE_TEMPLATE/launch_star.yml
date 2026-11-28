@@ -1,6 +1,6 @@
 name: New app onboarding
 description: Describe the application to onboard
-title: "[Application ]: "
+title: "Onboard new application"
 labels:
   - onboarding
 body:
