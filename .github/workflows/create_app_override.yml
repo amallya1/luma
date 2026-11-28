@@ -1,4 +1,4 @@
-name: Launch app
+name: Generate app overrides
 
 on:
   issue_comment:

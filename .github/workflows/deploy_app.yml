@@ -1,0 +1,23 @@
+name: Deploy app using helm charset
+
+on:
+ push: 
+   branches: 
+     - main
+
+
+jobs:
+  deploy:
+    runs_on: self-hosted
+    steps:
+      - name: Deploy
+        run: |
+          kubectl config use-context minikube
+          helm lint .
+          helm upgrade --install toad-1 . \
+           --namespace default \
+          --values "applications/toad-1/values.yaml" \
+          --wait \
+          --timeout 5m
+          
+    
