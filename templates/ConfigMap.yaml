@@ -1,20 +1,8 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ .Values.customer1_config_map }}
-  namespace: luma
+  name: {{ printf "%s-config" .Values.appName | quote }}
+  namespace: {{ .Values.appName | quote }}
 data:
   index.html: |-
-    {{ .Files.Get "files/customer1.html" | nindent 4 }}
-  mario.html: |-
-    <!doctype html>
-    <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Mario</title>
-      </head>
-      <body>
-        <h1>Welcome to Mario</h1>
-      </body>
-    </html>
+    {{ .Files.Get (printf "applications/%s/index.html" .Values.appName) | nindent 4 }}

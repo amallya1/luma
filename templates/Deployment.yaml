@@ -1,28 +1,28 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Values.app_deployment_name }}
-  namespace: luma
+  name: {{ printf "%s-nginx" .Values.appName | quote }}
+  namespace: {{ .Values.appName | quote }}
 spec:
   replicas: 3
   selector:
-    matchLabels: 
-      app: {{ .Values.app_deployment_name }}
+    matchLabels:
+      app: {{ printf "%s-nginx" .Values.appName | quote }}
   template:
     metadata:
-      labels: 
-        app: {{ .Values.app_deployment_name }}
+      labels:
+        app: {{ printf "%s-nginx" .Values.appName | quote }}
     spec:
       containers:
         - name: nginx
           image: nginx:stable-alpine3.24-perl
           ports:
-          - name: http
-            containerPort: 80
+            - name: http
+              containerPort: 80
           volumeMounts:
-          - name: nginx-volumes
-            mountPath: /usr/share/nginx/html
+            - name: nginx-volumes
+              mountPath: /usr/share/nginx/html
       volumes:
         - name: nginx-volumes
           configMap:
-            name: {{.Values.customer1_config_map}}
+            name: {{ printf "%s-config" .Values.appName | quote }}

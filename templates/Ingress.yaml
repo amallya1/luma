@@ -1,21 +1,21 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: mario-ingress
-  namespace: luma
+  name: {{ printf "%s-ingress" .Values.appName | quote }}
+  namespace: {{ .Values.appName | quote }}
   annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /mario.html
+    nginx.ingress.kubernetes.io/rewrite-target: /{{ trimPrefix "/" .Values.appPath }}.html
 spec:
   ingressClassName: nginx
   rules:
-    host: luma.local
-    - http:
+    - host: {{ printf "%s.local" .Values.appName | quote }}
+      http:
         paths:
-          - path: /mario
+          - path: {{ .Values.appPath | quote }}
             pathType: Prefix
             backend:
               service:
-                name: {{ .Values.app_deployment_name | quote }}
+                name: {{ printf "%s-nginx" .Values.appName | quote }}
                 port:
                   number: 80
 
