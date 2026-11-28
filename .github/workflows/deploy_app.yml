@@ -36,7 +36,7 @@ jobs:
 
             const name = match[1]
               .trim()
-              .toLowerCase()
+              .toLowerCase();
 
             if (!name) {
               core.setFailed('Application name is invalid');
