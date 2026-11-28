@@ -1,0 +1,5 @@
+appName: toad-1
+appPath: /toad-1
+app_deployment_name: toad-1-nginx
+customer1_config_map: toad-1-config
+replicaCount: 3
