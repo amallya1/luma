@@ -1,4 +1,4 @@
 # Luma
 
-![Luma icon](.github/docs/icon.jpeg)
+![Luma icon](./docs/icon.jpeg)
 
