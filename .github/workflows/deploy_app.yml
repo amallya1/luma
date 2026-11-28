@@ -2,13 +2,16 @@ name: Launch app
 
 on:
   issue_comment:
-    types: [created]
+    types:
+      - created
+
+permissions:
+  issues: read
+  contents: read
 
 jobs:
   app_name:
-    if: >-
-      !github.event.issue.pull_request &&
-      github.event.comment.body == './launch-app'
+    if: github.event.comment.body == './launch-app'
     runs-on: ubuntu-latest
 
     steps:
@@ -18,8 +21,8 @@ jobs:
           script: |
             const issue = context.payload.issue;
             const comment = context.payload.comment;
-            console.log(`Issue body:\n${issue.body || '(empty)'}`);
-            console.log(`Comment body:\n${comment.body}`);
+            console.log('Issue body:', issue.body || '(empty)');
+            console.log('Comment body:', comment.body);
 
       - name: Read application name
         id: app
@@ -34,9 +37,7 @@ jobs:
               return;
             }
 
-            const name = match[1]
-              .trim()
-              .toLowerCase();
+            const name = match[1].trim().toLowerCase();
 
             if (!name) {
               core.setFailed('Application name is invalid');
@@ -48,5 +49,4 @@ jobs:
       - name: Print application name
         env:
           APP_NAME: ${{ steps.app.outputs.name }}
-        run: echo "Application name: $APP_NAME"
-
+        run: 'echo "Application name: $APP_NAME"'
