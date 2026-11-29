@@ -1,0 +1,5 @@
+appName: donkeykong
+appPath: /donkeykong
+app_deployment_name: donkeykong-nginx
+customer1_config_map: donkeykong-config
+replicaCount: 3
