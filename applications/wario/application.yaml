@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: wario
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/amallya1/luma
+    targetRevision: main
+    path: .
+    helm:
+      valueFiles:
+        - applications/wario/values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: wario
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

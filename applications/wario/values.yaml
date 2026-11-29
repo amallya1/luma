@@ -1,0 +1,5 @@
+appName: wario
+appPath: /wario
+app_deployment_name: wario-nginx
+customer1_config_map: wario-config
+replicaCount: 3
