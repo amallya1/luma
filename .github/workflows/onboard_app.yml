@@ -55,7 +55,7 @@ jobs:
         run: |
           mkdir -p "applications/$APP_NAME"
 
-          cat > "applications/$APP_NAME/index.html" <<'EOF'
+          cat > "applications/$APP_NAME/index.html" <<EOF
           <!doctype html>
           <html lang="en">
             <head>
