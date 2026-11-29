@@ -1,0 +1,5 @@
+appName: bowser
+appPath: /bowser
+app_deployment_name: bowser-nginx
+customer1_config_map: bowser-config
+replicaCount: 3
