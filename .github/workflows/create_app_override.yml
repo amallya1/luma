@@ -114,7 +114,7 @@ jobs:
 
   apply_application:
     needs: app_name
-    runs-on: self-hosted, macOS
+    runs-on: self-hosted, Mac
 
     steps:
       - name: Checkout repository
