@@ -4,7 +4,7 @@ metadata:
   name: {{ printf "%s-nginx" .Values.appName | quote }}
   namespace: {{ .Values.appName | quote }}
 spec:
-  replicas: 3
+  replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
       app: {{ printf "%s-nginx" .Values.appName | quote }}
