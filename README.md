@@ -4,9 +4,6 @@
 
 Luma is an onboarding platform for spinning up static customer applications in Kubernetes. It uses one reusable nginx Helm chart and application-specific overrides managed through Argo CD.
 
-A github issue needs to be created to be created to speofic the app name. The app is also used as a url path, \<app-name>. 
-![Github Issue to get a new app name](./docs/issue-template-screenshot.png)
-
 ## High level context
 
 ![Context diagram](./docs/luma.drawio.png)
