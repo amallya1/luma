@@ -7,7 +7,7 @@ Luma is an onboarding platform for spinning up static customer applications in K
 A github issue needs to be created to be created to speofic the app name. The app is also used as a url path, \<app-name>. 
 ![Github Issue to get a new app name](./docs/issue-template-screenshot.png)
 
-## Architecture
+## High level context
 
 ![Context diagram](./docs/luma.drawio.png)
 
