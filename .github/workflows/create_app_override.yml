@@ -18,15 +18,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Print issue body
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const issue = context.payload.issue;
-            const comment = context.payload.comment;
-            console.log('Issue body:', issue.body || '(empty)');
-            console.log('Comment body:', comment.body);
-
       - name: Read application name
         id: app
         uses: actions/github-script@v7
@@ -61,15 +52,15 @@ jobs:
         run: |
           mkdir -p "applications/$APP_NAME"
 
-          cat > "applications/$APP_NAME/index.html" <<EOF
+          cat > "applications/$APP_NAME/index.html" <<'EOF'
           <!doctype html>
           <html lang="en">
             <head>
               <meta charset="UTF-8">
-              <title>Welcome to $APP_NAME</title>
+              <title>Welcome to APP_NAME</title>
             </head>
             <body>
-              <h1>Welcome to $APP_NAME</h1>
+              <h1>Welcome to APP_NAME</h1>
             </body>
           </html>
           EOF
@@ -82,13 +73,39 @@ jobs:
           replicaCount: 3
           EOF
 
+          cat > "applications/$APP_NAME/application.yaml" <<EOF
+          apiVersion: argoproj.io/v1alpha1
+          kind: Application
+          metadata:
+            name: $APP_NAME
+            namespace: argocd
+          spec:
+            project: default
+            source:
+              repoURL: https://github.com/amallya1/luma
+              targetRevision: main
+              path: .
+              helm:
+                valueFiles:
+                  - applications/$APP_NAME/values.yaml
+            destination:
+              server: https://kubernetes.default.svc
+              namespace: $APP_NAME
+            syncPolicy:
+              automated:
+                prune: true
+                selfHeal: true
+              syncOptions:
+                - CreateNamespace=true
+          EOF
+
       - name: Commit app-specific configs
         env:
           APP_NAME: ${{ steps.app.outputs.name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "applications/$APP_NAME/index.html" "applications/$APP_NAME/values.yaml"
+          git add "applications/$APP_NAME"
           git diff --cached --quiet || git commit -m "Create config for $APP_NAME"
           git push
 
