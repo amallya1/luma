@@ -9,7 +9,7 @@ A github issue needs to be created to be created to speofic the app name. The ap
 
 ## Architecture
 
-! [Context diagram](./docs/luma.drawio.png)
+![Context diagram](./docs/luma.drawio.png)
 
 ## Directory Structure
 
