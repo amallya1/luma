@@ -5,11 +5,12 @@
 Luma is an onboarding platform for spinning up static customer applications in Kubernetes. It uses one reusable nginx Helm chart and application-specific overrides managed through Argo CD.
 
 ## Architecture
+
 <Insert Image>
 
-## Directory  Structure
-'''
+## Directory Structure
 
+```text
 luma/
 ├── Chart.yaml
 ├── values.yaml
@@ -25,21 +26,23 @@ luma/
 │       ├── values.yaml
 │       └── index.html
 └── files/
-'''
+```
 
 ## Application Overrides
 
-Luma generates an application folder under applications. eg: applications/bowser/values.yaml
-  
-## Sample Application
-applications/bowser/values.yaml
-        appName: bowser
-        appPath: /bowser
-        app_deployment_name: bowser-nginx
-        customer1_config_map: bowser-config
-        replicaCount: 3
+Luma generates an application folder under `applications`, for example `applications/bowser/values.yaml`.
 
-The override file controls the application name, URL prefix
+## Sample Application
+
+```yaml
+appName: bowser
+appPath: /bowser
+app_deployment_name: bowser-nginx
+customer1_config_map: bowser-config
+replicaCount: 3
+```
+
+The override controls the application name and URL path.
 
 ## Prerequisites
 
@@ -48,4 +51,4 @@ The override file controls the application name, URL prefix
 - Argo CD
 - nginx Ingress Controller
 - A GitHub repository containing this chart
-    
+
