@@ -12,8 +12,8 @@ Luma is an onboarding platform for spinning up static customer applications in K
 
 # Flow
 
-Customer creates an onboarding issue with app-name on GitHub
-- GitHub Actions created app overrirdes
+Customer creates an onboarding issue with app-name on GitHub Issues
+- GitHub Actions creates app overrirdes
 - Operations approves the request via issue comment
 - Application specific values.yaml, application.yaml and index.html are generated
 - App is onbaorded to ArgoCD using kubectl apply command using apply_application job
