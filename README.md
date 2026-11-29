@@ -8,6 +8,7 @@ Luma is an onboarding platform for spinning up static customer applications in K
 <Insert Image>
 
 ## Directory  Structure
+'''
 
 luma/
 ├── Chart.yaml
@@ -24,6 +25,7 @@ luma/
 │       ├── values.yaml
 │       └── index.html
 └── files/
+'''
 
 ## Application Overrides
 
