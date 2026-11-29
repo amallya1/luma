@@ -60,10 +60,10 @@ jobs:
           <html lang="en">
             <head>
               <meta charset="UTF-8">
-              <title>Welcome to APP_NAME</title>
+              <title>Welcome to $APP_NAME</title>
             </head>
             <body>
-              <h1>Welcome to APP_NAME</h1>
+              <h1>Welcome to $APP_NAME</h1>
             </body>
           </html>
           EOF
