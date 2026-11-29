@@ -4,12 +4,11 @@ metadata:
   name: {{ printf "%s-ingress" .Values.appName | quote }}
   namespace: {{ .Values.appName | quote }}
   annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /{{ trimPrefix "/" .Values.appPath }}.html
+    nginx.ingress.kubernetes.io/rewrite-target: /index.html
 spec:
   ingressClassName: nginx
   rules:
-    - host: {{ printf "%s.local" .Values.appName | quote }}
-      http:
+    - http:
         paths:
           - path: {{ .Values.appPath | quote }}
             pathType: Prefix
