@@ -14,6 +14,9 @@ jobs:
     if: github.event.comment.body == './launch-app'
     runs-on: ubuntu-latest
 
+    outputs:
+      app_name: ${{ steps.app.outputs.name }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -108,5 +111,22 @@ jobs:
           git add "applications/$APP_NAME"
           git diff --cached --quiet || git commit -m "Create config for $APP_NAME"
           git push
+
+  apply_application:
+    needs: app_name
+    runs-on: self-hosted, macOS
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Apply Argo CD Application
+        env:
+          APP_NAME: ${{ needs.app_name.outputs.app_name }}
+        run: |
+          kubectl config use-context minikube
+          kubectl apply -f "applications/$APP_NAME/application.yaml"
 
 
