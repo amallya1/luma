@@ -4,8 +4,6 @@
 
 Luma is an onboarding platform for spinning up static customer applications in Kubernetes. It uses one reusable nginx Helm chart and application-specific overrides managed through Argo CD.
 
-
-
 ## High level context
 
 ![Context diagram](./docs/luma.drawio.png)
@@ -37,7 +35,7 @@ luma/
 │       ├── application.yaml
 │       ├── values.yaml
 │       └── index.html
-└── files/
+
 ```
 
 ## Application Overrides
