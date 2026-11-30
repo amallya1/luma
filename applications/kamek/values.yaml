@@ -10,4 +10,4 @@ resources:
     memory: "8Mi"
   limits:
     cpu: "25m"
-    memory: "10Mi"
+    memory: "30Mi"
