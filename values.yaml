@@ -3,3 +3,11 @@ appPath: /luma
 app_deployment_name: luma-nginx
 customer1_config_map: luma-config-mountpath
 replicaCount: 3
+
+resources:
+  requests:
+    cpu: "10m"
+    memory: "10Mi"
+  limits:
+    cpu: "25m"
+    memory: "30Mi"
