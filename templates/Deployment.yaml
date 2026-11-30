@@ -26,3 +26,10 @@ spec:
         - name: nginx-volumes
           configMap:
             name: {{ printf "%s-config" .Values.appName | quote }}
+      resources:
+            requests:
+              cpu: "10m"
+              memory: "8Mi"
+            limits:
+              cpu: "25m"
+              memory: "8Mi"
