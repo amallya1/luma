@@ -57,8 +57,8 @@ The override controls the application name and URL path.
 ## Prerequisites
 
 - Kubernetes or Minikube
-- Helm 3
+- Helm
 - Argo CD
-- nginx Ingress Controller
+- minikube 
 - A GitHub repository containing this chart
 
