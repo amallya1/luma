@@ -2,4 +2,12 @@ appName: kamek
 appPath: /kamek
 app_deployment_name: kamek-nginx
 customer1_config_map: kamek-config
-replicaCount: 3
+replicaCount: 1
+
+resources:
+  requests:
+    cpu: "10m"
+    memory: "8Mi"
+  limits:
+    cpu: "25m"
+    memory: "10Mi"

@@ -12,6 +12,7 @@ spec:
     helm:
       valueFiles:
         - applications/kamek/values.yaml
+        - env-config/dev/dev.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: kamek
