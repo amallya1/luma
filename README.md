@@ -59,6 +59,5 @@ The override controls the application name and URL path.
 - Kubernetes or Minikube
 - Helm
 - Argo CD
-- minikube 
 - A GitHub repository containing this chart
 
