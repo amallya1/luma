@@ -2,4 +2,4 @@ appName: rosalina
 appPath: /rosalina
 app_deployment_name: rosalina-nginx
 customer1_config_map: rosalina-config
-replicaCount: 3
+replicaCount: 1

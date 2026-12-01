@@ -2,4 +2,4 @@ appName: peach
 appPath: /peach
 app_deployment_name: peach-nginx
 customer1_config_map: peach-config
-replicaCount: 3
+replicaCount: 1
