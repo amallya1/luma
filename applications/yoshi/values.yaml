@@ -2,4 +2,4 @@ appName: yoshi
 appPath: /yoshi
 app_deployment_name: yoshi-nginx
 customer1_config_map: yoshi-config
-replicaCount: 3
+replicaCount: 1
