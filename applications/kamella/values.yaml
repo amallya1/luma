@@ -1,0 +1,5 @@
+appName: kamella
+appPath: /kamella
+app_deployment_name: kamella-nginx
+customer1_config_map: kamella-config
+replicaCount: 3
