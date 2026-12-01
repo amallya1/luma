@@ -73,7 +73,7 @@ jobs:
           appPath: /$APP_NAME
           app_deployment_name: ${APP_NAME}-nginx
           customer1_config_map: ${APP_NAME}-config
-          replicaCount: 3
+          replicaCount: 1
           EOF
 
           cat > "applications/$APP_NAME/application.yaml" <<EOF
