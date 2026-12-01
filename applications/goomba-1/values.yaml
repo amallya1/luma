@@ -1,0 +1,5 @@
+appName: goomba-1
+appPath: /goomba-1
+app_deployment_name: goomba-1-nginx
+customer1_config_map: goomba-1-config
+replicaCount: 1
